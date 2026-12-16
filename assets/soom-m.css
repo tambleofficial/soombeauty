@@ -78,3 +78,14 @@
   section[data-screen-label="02 Front Page"] article h2 { font-size: 21px !important; }
   section[data-screen-label="02 Front Page"] article p { font-size: 14.5px !important; line-height: 1.75 !important; }
 }
+
+/* ── 2026-12-16 공개 화면 정리 ── */
+/* 사진 안 넣은 과정 칸(PHOTO 동그라미)은 공개 화면에서 숨김, 편집 모드에서는 보임 */
+html:not(.sj-edit) [data-slot-id^="home-step-"]:not([data-sj-filled]) { display: none !important; }
+@media (max-width: 759.98px) {
+  /* 하단 정보: 3칸이 화면 밖으로 밀리던 것 → 2칸 + 매장 정보 한 줄 전체 */
+  footer [style*="minmax(160px, 1fr)"] { grid-template-columns: 1fr 1fr !important; gap: 28px 20px !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important; }
+  footer [style*="minmax(160px, 1fr)"] > * { min-width: 0 !important; }
+  footer [style*="minmax(160px, 1fr)"] > :nth-child(3) { grid-column: 1 / -1; }
+  footer [style*="minmax(160px, 1fr)"] a, footer [style*="minmax(160px, 1fr)"] span { overflow-wrap: anywhere; }
+}
