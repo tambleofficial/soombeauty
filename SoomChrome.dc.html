@@ -64,7 +64,7 @@
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
     <a href="https://www.instagram.com/soom_pmu" target="_blank" style="height:48px;border:1px solid #D8C7B2;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.18em;color:#372A25">INSTAGRAM</a>
     <a href="https://map.naver.com/p/entry/place/2032343522" target="_blank" style="height:48px;border:1px solid #D8C7B2;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.18em;color:#372A25">NAVER</a>
-    <a href="#kakao" style="height:48px;border:1px solid #D8C7B2;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.18em;color:#372A25">KAKAO</a>
+    <a href="https://pf.kakao.com/_xldjFX" target="_blank" rel="noopener" style="height:48px;border:1px solid #D8C7B2;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.18em;color:#372A25">KAKAO</a>
   </div>
 </div>
 
@@ -85,7 +85,7 @@
 
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
   <div style="position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,249,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #EAE0D2">
-    <a href="#kakao" style="height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#372A25">{{ t.consult }}</a>
+    <a href="https://pf.kakao.com/_xldjFX" target="_blank" rel="noopener" style="height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:#372A25">{{ t.consult }}</a>
     <a href="https://map.naver.com/p/entry/place/2032343522" target="_blank" style="height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;background:#D96B35;color:#FFFDF9">{{ t.book }}</a>
   </div>
 </sc-if>
@@ -176,7 +176,7 @@ class Component extends DCLogic {
     const hf = this.state.hoverF; const light = !!this.props.heroDark && !this.state.scrolled && !this.state.menuOpen;
     const fl = [
       { href: 'https://map.naver.com/p/entry/place/2032343522', target: '_blank', cal: true },
-      { href: '#kakao', target: '_self', chat: true },
+      { href: 'https://pf.kakao.com/_xldjFX', target: '_blank', chat: true },
       { href: 'tel:01050053809', target: '_self', phone: true },
       { href: '/contact#location', target: '_self', pin: true },
       { href: 'https://www.instagram.com/soom_pmu', target: '_blank', ig: true }
