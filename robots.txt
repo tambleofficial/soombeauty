@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /edit
+Disallow: /api/
+Disallow: /seo/
 
-Sitemap: https://soombeauty.pages.dev/sitemap.xml
+Sitemap: https://soombeauty.co.kr/sitemap.xml

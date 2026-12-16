@@ -25,19 +25,42 @@ export function inject(html, data, extraHead = '', serverText = true) {
   return html.replace(/<head>/i, (m) => m + extraHead + '<script>window.__CMS=' + json + ';</script>');
 }
 
-// 검색로봇(네이버 Yeti, 구글 등)은 자바스크립트로 그리는 화면을 잘 못 읽어서,
-// 방문자에게 보이는 화면을 미리 그려 둔 seo/*.html 을 로봇에게만 보냅니다(내용은 같음).
-const BOT_RE = /Yeti|NaverBot|Googlebot|Google-InspectionTool|AdsBot-Google|Storebot-Google|bingbot|BingPreview|msnbot|Daumoa|Daum|kakaotalk-scrap|Applebot|DuckDuckBot|YandexBot|Baiduspider|Slurp|facebookexternalhit|Twitterbot|LinkedInBot|Pinterest/i;
 const SEO_PAGES = { '/': 'home', '/about': 'about', '/program': 'program', '/cases': 'cases', '/journal': 'journal', '/contact': 'contact' };
-const APEX = '';
+const APEX = 'soombeauty.co.kr';
 const ASSET = { home: '/Home.dc', about: '/About.dc', program: '/Program.dc', cases: '/Cases.dc', journal: '/Journal.dc', contact: '/Contact.dc' };
+
+// [모든 방문자 동일 HTML] 미리 그린 본문(seo/*.html)을 방문자 HTML에도 넣고(id="sj-ssr"),
+// 화면을 그리는 스크립트가 실제 화면을 다 그리면 미리 그린 본문을 뺍니다. 로봇과 사람이 같은 HTML 을 받습니다.
+const SSR_ROOT = 'dc-root';
+// 미리 그린 본문은 PC 폭으로 그려져 있어서, 모바일에서 화면이 바뀌기 전 잠깐 동안 PC 전용 요소만 가립니다.
+const SSR_MCSS = '#sj-ssr header nav,#sj-ssr div[style*="right: 22px; top: 50%"]';
+const SSR_SWAP = '<script>(function(){var T=0,mo;function n(e){return e?(e.textContent||"").replace(/\\s+/g,"").length:0}function done(){var s=document.getElementById("sj-ssr");if(s){s.remove();try{performance.mark("sj-ssr-done")}catch(e){}}document.documentElement.classList.remove("sj-ssr-on");if(mo)mo.disconnect()}function go(){var s=document.getElementById("sj-ssr");if(!s)return done();if(!T)T=n(s);var r=document.getElementById(SSR_ROOT_ID);if(r&&n(r)>=T*0.6)done()}document.addEventListener("DOMContentLoaded",function(){mo=new MutationObserver(go);mo.observe(document.body,{childList:true,subtree:true});go();setTimeout(function(){var r=document.getElementById(SSR_ROOT_ID);if(r&&n(r)>200)done()},6000)})})();</script>';
+async function addSsr(ctx, url, key, html) {
+  try {
+    const r = await ctx.env.ASSETS.fetch(new URL('/seo/' + key, url));
+    if (!r.ok) return html;
+    const seo = await r.text();
+    const head = seo.slice(0, seo.indexOf('<body'));
+    const css = (head.match(/<style[\s\S]*?<\/style>|<link[^>]+rel="stylesheet"[^>]*>/gi) || []).join('');
+    const bs = seo.indexOf('>', seo.indexOf('<body')) + 1;
+    let body = seo.slice(bs, seo.lastIndexOf('</body>'));
+    body = body.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<\/?x-dc[^>]*>/gi, '')
+      .replace(new RegExp(' id="' + SSR_ROOT + '"'), ' data-ssr-root="1"');
+    const swap = SSR_SWAP.replace(/SSR_ROOT_ID/g, JSON.stringify(SSR_ROOT));
+    html = html.replace(/<\/head>/i, () => css + '<style>html.sj-ssr-on x-dc{display:none}' + (SSR_MCSS ? '@media (max-width:759.98px){' + SSR_MCSS + '{display:none!important}}' : '') + '</style>' + swap + '</head>');
+    html = html.replace(/<html([^>]*)>/i, (m, a) => '<html' + a + ' class="sj-ssr-on">');
+    const at = html.search(/<x-dc[\s>]/i);
+    if (at < 0) return html;
+    return html.slice(0, at) + '<div id="sj-ssr">' + body + '</div>' + html.slice(at);
+  } catch (e) { return html; }
+}
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const p = url.pathname;
 
-  // www 로 들어오면 대표 주소로 영구 이동 (DNS only 라 존 규칙 대신 여기서 처리)
-  if (APEX && url.hostname === 'www.' + APEX) {
+  // 임시 주소(soombeauty.pages.dev)·www 로 들어오면 대표 도메인으로 영구 이동 (검색 중복 방지, 미리보기 브랜치 주소는 제외)
+  if ((url.hostname === 'soombeauty.pages.dev' || url.hostname === 'www.' + APEX) && !p.startsWith('/api/')) {
     return Response.redirect('https://' + APEX + p + url.search, 301);
   }
 
@@ -53,16 +76,6 @@ export async function onRequest(ctx) {
   if (p.startsWith('/edit') || p.startsWith('/api/') || p.startsWith('/assets/') || p.startsWith('/content/')) return ctx.next();
 
   const key = SEO_PAGES[p.length > 1 ? p.replace(/\/+$/, '').replace(/\.html$/, '') : p];
-  const ua = ctx.request.headers.get('user-agent') || '';
-  if (key && BOT_RE.test(ua) && (ctx.request.method === 'GET' || ctx.request.method === 'HEAD')) {
-    const r = await ctx.env.ASSETS.fetch(new URL('/seo/' + key, url));
-    if (r.ok) {
-      const data = await loadCms(ctx, url);
-      const html = inject(await r.text(), data).replace(/<script>window\.__CMS=[\s\S]*?<\/script>/, '');
-      return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'vary': 'User-Agent', 'cache-control': 'public, max-age=0, must-revalidate', 'x-sj-render': 'prerender' } });
-    }
-  }
-
   // 페이지는 깔끔한 주소(/about 등) 그대로 보여줌. _redirects 로 .dc.html 을 가리키면 Pages 가 /About.dc 로 308 이동시켜 주소가 바뀜
   if (/^\/[A-Za-z]+\.dc(\.html)?$/.test(p) && !/^\/Soom/.test(p)) {
     const back = Object.keys(ASSET).find((k) => ASSET[k].toLowerCase() === p.replace(/\.html$/, '').toLowerCase());
@@ -72,10 +85,12 @@ export async function onRequest(ctx) {
   const type = res.headers.get('content-type') || '';
   if (!type.includes('text/html') || p.endsWith('.dc.html') || res.status !== 200) return res;
   const data = await loadCms(ctx, url);
-  const html = inject(await res.text(), data);
+  let page = await res.text();
+  if (key) page = await addSsr(ctx, url, key, page);
+  const html = inject(page, data);
   const headers = new Headers(res.headers);
   headers.delete('content-length');
   headers.delete('etag');
-  if (key) headers.set('vary', 'User-Agent');
+  headers.set('x-sj-render', key ? 'ssr' : 'plain');
   return new Response(html, { status: res.status, headers });
 }
