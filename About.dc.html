@@ -15,8 +15,8 @@
 <link rel="alternate" type="application/rss+xml" title="SOOM BEAUTY Journal" href="/rss.xml">
 
 
-<script src="/assets/sj-cms.js?v=2"></script>
-<script src="/assets/soom-i18n.js?v=2"></script>
+<script src="/assets/sj-cms.js?v=3"></script>
+<script src="/assets/soom-i18n.js?v=3"></script>
 <link rel="stylesheet" href="/assets/soom-m.css?v=3">
 <script src="./support.js"></script>
 </head>
@@ -180,7 +180,7 @@ class Component extends DCLogic {
       }
     };
     const L = this.state.lang;
-    const DIRX = { ko: { dirName: '원장 이름', dirHead: '얼굴을 먼저 보고,\n그다음에 디자인합니다.', dirQuote: '자연스러움은 디테일에서 완성됩니다', dirCaps: [{ k: 'GLOBAL MASTER', v: '🇰🇷 🇹🇭 🇨🇳 활동' }, { k: 'SPECIALTY', v: '헤어스트록 · 패더링 · 퍼스널 입술' }, { k: 'CAREER', v: '시술 경력 15년 · 누적 고객 20,000명' }, { k: 'EXPERTISE', v: 'K-beauty 헤어스트록 · 패더링 전문 · 1:1 퍼스널 디자인' }] }, en: { dirName: 'Director name', dirHead: 'We look at your face first,\nthen we design.', dirQuote: 'Natural beauty is completed in the details', dirCaps: [{ k: 'GLOBAL MASTER', v: '🇰🇷 🇹🇭 🇨🇳' }, { k: 'SPECIALTY', v: 'Hair stroke · feathering · lips' }, { k: 'CAREER', v: '15 years of practice · 20,000+ clients' }, { k: 'EXPERTISE', v: 'K-beauty hair stroke · feathering · 1:1 personal design' }] } };
+    const DIRX = { ko: { dirName: '원장 이름', dirHead: '한 분 한 분의 고유한 아름다움을 발견하고,\n가장 자연스럽게 디자인합니다.', dirQuote: '자연스러움은 디테일에서 완성됩니다', dirCaps: [{ k: 'GLOBAL MASTER', v: '🇰🇷 🇹🇭 🇨🇳 활동' }, { k: 'SPECIALTY', v: '헤어스트록 · 패더링 · 퍼스널 입술' }, { k: 'CAREER', v: '시술 경력 15년 · 누적 고객 20,000명' }, { k: 'EXPERTISE', v: 'K-beauty 헤어스트록 · 패더링 전문 · 1:1 퍼스널 디자인' }] }, en: { dirName: 'Director name', dirHead: 'We discover the beauty that is yours alone,\nand design it as naturally as possible.', dirQuote: 'Natural beauty is completed in the details', dirCaps: [{ k: 'GLOBAL MASTER', v: '🇰🇷 🇹🇭 🇨🇳' }, { k: 'SPECIALTY', v: 'Hair stroke · feathering · lips' }, { k: 'CAREER', v: '15 years of practice · 20,000+ clients' }, { k: 'EXPERTISE', v: 'K-beauty hair stroke · feathering · 1:1 personal design' }] } };
     return { ex, hero, t: Object.assign({}, T[L] || T.ko, DIRX[L] || DIRX.ko), lang: L, setLang: l => { localStorage.setItem('soom-lang', l); document.documentElement.lang = l; this.setState({ lang: l }); } };
   }
 }

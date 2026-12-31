@@ -15,8 +15,8 @@
 <link rel="alternate" type="application/rss+xml" title="SOOM BEAUTY Journal" href="/rss.xml">
 
 
-<script src="/assets/sj-cms.js?v=2"></script>
-<script src="/assets/soom-i18n.js?v=2"></script>
+<script src="/assets/sj-cms.js?v=3"></script>
+<script src="/assets/soom-i18n.js?v=3"></script>
 <link rel="stylesheet" href="/assets/soom-m.css?v=3">
 <script src="./support.js"></script>
 </head>
@@ -77,7 +77,7 @@ a:hover{color:#C8754A}
 <section data-screen-label="rv" style="background:#F8F4EC;padding:clamp(90px,10vw,140px) clamp(20px,4vw,56px)"><div style="max-width:1280px;margin:0 auto"><div data-reveal="1" style="display:flex;align-items:center;gap:12px;margin-bottom:28px"><span style="width:28px;height:1px;background:#C8754A"></span><span style="font-size:12px;letter-spacing:.22em;font-weight:600;color:#C8754A">REVIEW</span></div><h2 data-reveal="1" style="margin:0 0 40px;font-weight:700;font-size:clamp(30px,3.8vw,52px);line-height:1.2;letter-spacing:-.045em">{{ ex.rv.title }}</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px"><sc-for list="{{ ex.rv.items }}" as="it" hint-placeholder-count="4"><div data-reveal="1" style="background:#FFFDF9;border-radius:14px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;min-height:180px;box-sizing:border-box"><span style="font-size:15px;font-weight:700;color:#C8754A">{{ it.no }}</span><b style="font-size:21px;letter-spacing:-.03em;line-height:1.35">{{ it.k }}</b><span style="font-size:15px;line-height:1.7;color:#5E514B;margin-top:auto">{{ it.v }}</span></div></sc-for></div><sc-if value="{{ ex.rv.note }}"><p style="margin:18px 0 0;font-size:13px;color:#817670">{{ ex.rv.note }}</p></sc-if></div></section>
 
 <section data-screen-label="04 CTA" style="padding:clamp(90px,10vw,140px) clamp(20px,4vw,56px);text-align:center">
-  <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px"><h2 data-reveal="1" style="margin:0;font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.3;letter-spacing:-.04em;white-space:pre-line">{{ t.cta }}</h2><a data-reveal="1" href="https://pf.kakao.com/_xldjFX" target="_blank" rel="noopener" style="height:54px;padding:0 28px;border-radius:999px;background:#372A25;color:#FFFDF9;display:inline-flex;align-items:center;font-size:15px;font-weight:600" style-hover="background:#D96B35;color:#FFFDF9">{{ t.ctaA }}</a></div>
+  <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px"><h2 data-reveal="1" style="margin:0;font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.3;letter-spacing:-.04em;white-space:pre-line">{{ t.cta }}</h2><a data-reveal="1" href="https://talk.naver.com/wak2fru" target="_blank" rel="noopener" style="height:54px;padding:0 28px;border-radius:999px;background:#372A25;color:#FFFDF9;display:inline-flex;align-items:center;font-size:15px;font-weight:600" style-hover="background:#D96B35;color:#FFFDF9">{{ t.ctaA }}</a></div>
 </section>
 
 <dc-import name="SoomFooter" lang="{{ lang }}" hint-size="100%,360px"></dc-import>
@@ -109,10 +109,10 @@ class Component extends DCLogic {
     const hero = { ...HX, label: this.state.lang === 'en' ? "Cases" : "작업 사례", items: HX.items.map(x => ({ no: x[0], k: x[1], v: x[2], href: x[3], target: /^https/.test(x[3]) ? '_blank' : '_self', arrow: x[3][0] === '#' ? '↓' : '→' })) };
     const L = this.state.lang, S = this.state;
     const T = {
-      ko: { heroSub: '보정 없이, 실제 결과로 보여드립니다.', cnt: '건의 사례', noteTitle: '사진 한 장보다,\n얼굴 전체와의 조화를 봅니다.', cta: '나에게 맞는 디자인이 궁금하다면\n사진 한 장만 보내주세요.', ctaA: '카톡으로 사진 보내기',
+      ko: { heroSub: '보정 없이, 실제 결과로 보여드립니다.', cnt: '건의 사례', noteTitle: '사진 한 장보다,\n얼굴 전체와의 조화를 봅니다.', cta: '나에게 맞는 디자인이 궁금하다면\n사진 한 장만 보내주세요.', ctaA: '톡톡으로 사진 보내기',
         notes: ['숱이 적은 눈썹 → 자연결 채움', '짝짝이 눈썹 → 좌우 균형', '흐린 입술 → 자연스러운 혈색', '진한 눈썹 고민 → 가볍게', '빈 곳이 많은 꼬리 → 결 연결', '흐린 라인 → 또렷한 입술'],
         lbRows: [{ k: '고민', v: '[고객 고민 입력]' }, { k: '디자인', v: '[디자인 노트 입력]' }, { k: 'BEFORE/AFTER', v: '[실제 자료가 있을 때만]' }], lbNote: '결과는 개인의 피부 상태에 따라 차이가 있을 수 있습니다.' },
-      en: { heroSub: 'Real results, without retouching.', cnt: ' cases', noteTitle: 'We look at the harmony of the whole face,\nnot a single photo.', cta: 'Curious what suits you?\nJust send us one photo.', ctaA: 'Send a photo on Kakao',
+      en: { heroSub: 'Real results, without retouching.', cnt: ' cases', noteTitle: 'We look at the harmony of the whole face,\nnot a single photo.', cta: 'Curious what suits you?\nJust send us one photo.', ctaA: 'Send a photo on TalkTalk',
         notes: ['Sparse brows → natural fill', 'Uneven brows → balanced', 'Pale lips → natural tint', 'Bold brows → lighter look', 'Patchy tail → connected strokes', 'Faint line → defined lips'],
         lbRows: [{ k: 'CONCERN', v: '[Client concern]' }, { k: 'DESIGN', v: '[Design note]' }, { k: 'BEFORE/AFTER', v: '[Only if real]' }], lbNote: 'Results may vary with skin condition.' }
     };

@@ -15,8 +15,8 @@
 <link rel="alternate" type="application/rss+xml" title="SOOM BEAUTY Journal" href="/rss.xml">
 
 
-<script src="/assets/sj-cms.js?v=2"></script>
-<script src="/assets/soom-i18n.js?v=2"></script>
+<script src="/assets/sj-cms.js?v=3"></script>
+<script src="/assets/soom-i18n.js?v=3"></script>
 <link rel="stylesheet" href="/assets/soom-m.css?v=3">
 <script src="./support.js"></script>
 </head>
@@ -82,7 +82,7 @@ a:hover{color:#C8754A}
   <div style="max-width:1280px;margin:0 auto">
     <div data-reveal="1" style="display:flex;align-items:center;gap:12px;margin-bottom:40px"><span style="width:28px;height:1px;background:#C8754A"></span><span style="font-size:12px;letter-spacing:.22em;font-weight:600;color:#C8754A">SOOM FILM · INSTAGRAM</span></div>
     <div data-mx="insta" style="container-type:inline-size;background:#fff;border:1px solid #E6DCCF;border-radius:16px;overflow:hidden"><iframe src="https://www.instagram.com/soom_pmu/embed/" title="SOOM BEAUTY Instagram @soom_pmu" loading="lazy" scrolling="no" allowtransparency="true" style="display:block;width:100%;height:calc(66.67cqw + 165px);border:0"></iframe></div>
-    <a href="https://www.instagram.com/soom_pmu" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:48px;padding:0 22px;border-radius:999px;background:#302925;color:#FFFDF9;font-size:13px;letter-spacing:.12em;font-weight:600;text-decoration:none">@soom_pmu 인스타그램에서 더 보기 →</a>
+    <a href="https://www.instagram.com/soom_pmu" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:48px;padding:0 22px;border-radius:999px;background:#302925;color:#FFFDF9;font-size:13px;letter-spacing:.12em;font-weight:600;text-decoration:none"><span data-sj-id="insta-handle">@soom_pmu</span> 인스타그램에서 더 보기 →</a>
   </div>
 </section>
 
@@ -105,13 +105,13 @@ class Component extends DCLogic {
     const T = {
       ko: { sub: '시술 전에 알아두면 좋은 이야기', tipsK: '상담 전 체크',
         arts: [{ cat: 'BROW', title: '헤어스트록 눈썹, 어떤 분께 맞을까요?', body: ['눈썹 숱이 적거나 빈 곳이 있는 분, 민낯에도 자연스러운 눈썹을 원하는 분께 잘 맞습니다.', '한 올 한 올 결을 그려 넣기 때문에 진한 눈썹이 부담스러운 분도 편하게 받으실 수 있어요.', '기존 눈썹의 방향과 길이를 먼저 확인하고, 그 흐름에 이어지도록 디자인합니다.'] },
-          { cat: 'GUIDE', title: '첫 방문 전 알아두면 좋은 것들', body: ['현재 눈썹이나 입술이 잘 보이는 자연광 사진을 카카오톡으로 먼저 보내주세요.', '기존 반영구가 남아 있다면 그 사진도 함께 보내주시면 상담이 수월해요.'] },
+          { cat: 'GUIDE', title: '첫 방문 전 알아두면 좋은 것들', body: ['현재 눈썹이나 입술이 잘 보이는 자연광 사진을 네이버 톡톡으로 먼저 보내주세요.', '기존 반영구가 남아 있다면 그 사진도 함께 보내주시면 상담이 수월해요.'] },
           { cat: 'LIP', title: '입술 반영구, 색은 어떻게 정할까요?', body: ['입술 본연의 색과 피부 톤, 평소 즐겨 쓰는 립 컬러를 함께 보고 정합니다.', '너무 진하지 않게, 혈색이 도는 정도의 자연스러운 컬러를 추천드려요.'] }],
         tips: [['자연광 사진 준비', '현재 상태가 잘 보이는 사진 한 장'], ['기존 시술 여부', '남아 있다면 사진도 함께'], ['원하는 분위기', '참고 사진이 있으면 더 좋아요'], ['일정 확인', '리터치까지 고려해 예약하기']],
         films: ['디자인 드로잉 과정', '헤어스트록 완성', '퍼스널 입술', '숨뷰티 공간'] },
       en: { sub: 'Good to know before your visit', tipsK: 'BEFORE CONSULT',
         arts: [{ cat: 'BROW', title: 'Is a hair stroke brow right for you?', body: ['Ideal for sparse or patchy brows, or if you want natural brows without makeup.', 'Each stroke is drawn individually, so it never looks heavy.', 'We check your brow direction and length first, then design to continue that flow.'] },
-          { cat: 'GUIDE', title: 'Good to know before your first visit', body: ['Send a natural-light photo of your current brows or lips on Kakao first.', 'If you have old PMU, include that photo too.'] },
+          { cat: 'GUIDE', title: 'Good to know before your first visit', body: ['Send a natural-light photo of your current brows or lips on TalkTalk first.', 'If you have old PMU, include that photo too.'] },
           { cat: 'LIP', title: 'How do we choose a lip colour?', body: ['We consider your natural lip colour, skin tone and the shades you usually wear.', 'We recommend a soft, healthy tint rather than a heavy colour.'] }],
         tips: [['Natural-light photo', 'One clear photo of your current state'], ['Previous work', 'Include photos if any remains'], ['Desired mood', 'Reference photos help'], ['Plan your dates', 'Allow for the touch-up']],
         films: ['Design drawing', 'Hair stroke result', 'Personal lip', 'The studio'] }

@@ -66,6 +66,20 @@
 
   var T = (C.text && C.text.t) || {};
   var keys = Object.keys(T);
+  // 인스타그램 계정: 편집 모드 저널의 '@계정' 칸(#insta-handle)을 바꾸면 사이트 전체 링크·피드가 그 계정으로 바뀜
+  (function () {
+    var raw = T['#insta-handle']; if (!raw) return;
+    var h = String(raw).trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[\/?#\s]/)[0];
+    if (!/^[A-Za-z0-9._]{1,30}$/.test(h) || h === 'soom_pmu') return;
+    function fix(root) {
+      if (!root || !root.querySelectorAll) return;
+      var as = root.querySelectorAll('a[href*="instagram.com/soom_pmu"],iframe[src*="instagram.com/soom_pmu"]');
+      for (var i = 0; i < as.length; i++) { var el = as[i], at = el.tagName === 'IFRAME' ? 'src' : 'href'; el.setAttribute(at, el.getAttribute(at).replace(/instagram\.com\/soom_pmu/g, 'instagram.com/' + h)); if (el.title) el.title = el.title.replace(/soom_pmu/g, h); }
+    }
+    new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) { var n = ms[i].addedNodes[j]; if (n.nodeType === 1) { fix(n); if (n.parentNode) fix(n.parentNode); } } })
+      .observe(document.documentElement, { childList: true, subtree: true });
+    document.addEventListener('DOMContentLoaded', function () { fix(document.body); });
+  })();
   window.__sjNorm = function (s) { return String(s || '').replace(/\u00a0/g, ' ').replace(/[ \t\r\f\v]+/g, ' ').replace(/ *\n */g, '\n').trim(); };
   if (!keys.length) return;
   var norm = window.__sjNorm;
