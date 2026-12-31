@@ -22,6 +22,8 @@
   var css = document.createElement('style');
   css.textContent = '.sj-fill{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;pointer-events:none}.sj-fill img{position:absolute;inset:0;width:100%;height:100%;display:block}.sj-fill .sj-b{object-fit:cover;filter:blur(18px);transform:scale(1.15)}.sj-fill .sj-f{object-fit:contain}.sj-fill.sj-cover .sj-b{display:none}.sj-fill.sj-cover .sj-f{object-fit:cover}[data-sj-filled]{color:transparent!important}[data-sj-filled]>:not(.sj-fill):not([data-keep]){visibility:hidden}html:not(.sj-edit) [data-slot-id^="home-review-"]:not([data-sj-filled]){display:none}';
   (document.head || document.documentElement).appendChild(css);
+  // 윈도우 PC는 국기 이모지가 'KR TH CN' 글자로 보여서, 국기만 들어 있는 글꼴(Twemoji, CC-BY 4.0)로 국기를 그림
+  if (/Windows/i.test(navigator.userAgent)) { var fc = document.createElement('style'); fc.textContent = "@font-face{font-family:'SoomFlags';src:url(/assets/fonts/flags.woff2) format('woff2');unicode-range:U+1F1E6-1F1FF;font-display:swap}body{font-family:'SoomFlags','Pretendard Variable',Pretendard,-apple-system,sans-serif!important}"; (document.head || document.documentElement).appendChild(fc); }
   function fillSlot(el, src) {
     if (!el || !src) return;
     var box = el.querySelector(':scope > .sj-fill');
