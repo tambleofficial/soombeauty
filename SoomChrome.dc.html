@@ -14,7 +14,7 @@
   <div style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,56px);height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px">
     <a href="/" aria-label="SOOM BEAUTY" style="display:flex;align-items:center;min-height:44px"><img src="{{ logoSrc }}" alt="SOOM BEAUTY BROWS &amp; LIPS" style="height:32px;width:auto;display:block"></a>
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-      <nav style="display:flex;align-items:center;gap:clamp(18px,2.6vw,44px)">
+      <nav style="display:flex;align-items:center;gap:{{ navGap }}">
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
           <a href="{{ n.href }}" style="position:relative;padding:14px 0;font-size:{{ navFs }};letter-spacing:{{ navLs }};font-weight:500;color:{{ ink }};transition:color .4s;white-space:nowrap">{{ n.label }}<span style="position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#D96B35;opacity:{{ n.dot }}"></span></a>
         </sc-for>
@@ -188,7 +188,7 @@ const fl = [
       headerBlur: this.state.scrolled ? 'blur(14px)' : 'none',
       headerLine: this.state.scrolled ? 'rgba(216,199,178,.6)' : 'rgba(216,199,178,0)',
       isDesktop: !mob, isMobile: mob,
-      navLs: lang === 'en' ? '.22em' : '.06em', navFs: lang === 'en' ? '12px' : '13.5px',
+      navLs: lang === 'en' ? '.22em' : (lang === 'ko' ? '.06em' : '.02em'), navFs: lang === 'en' ? '12px' : (lang === 'ko' ? '13.5px' : '12.5px'), navGap: lang === 'ja' || lang === 'zh' ? 'clamp(12px,1.6vw,28px)' : 'clamp(18px,2.6vw,44px)',
 nav: pages.map((p, i) => ({ href: p[2], label: (t.labels || [])[i] || p[1], no: '0' + (i + 1), sub: t.subs[i], dot: p[0] === page ? 1 : 0 })),
       koColor: light ? (lang === 'ko' ? '#FFFDF9' : 'rgba(255,253,249,.62)') : (lang === 'ko' ? '#372A25' : '#9A8E86'),
       enColor: light ? (lang === 'en' ? '#FFFDF9' : 'rgba(255,253,249,.62)') : (lang === 'en' ? '#372A25' : '#9A8E86'),
